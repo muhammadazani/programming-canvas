@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanvas Pemrograman · buatkode</title>
+  <meta name="description" content="Kanvas pemecahan masalah pemrograman: pahami soal, tentukan input-proses-output, tulis pseudocode dan flowchart, tulis kode secara manual, telusuri, lalu refleksikan. Rancang solusi sebelum menulis kode Python.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/canvas.css">
+</head>
+<body class="home">
+  <a class="skip-link" href="#s0" data-i18n="skip">Lewati ke kanvas</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="./"><span class="prompt">&gt;&gt;&gt;</span> buatkode<span class="cursor"></span><small data-i18n="siteName">Kanvas Pemrograman</small></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#s0" aria-current="page" data-i18n="navCanvas">Kanvas</a>
+        <a href="#why" data-i18n="navWhy">Kenapa kanvas?</a>
+        <a href="https://muhammadazani.github.io/programming-plans/" data-i18n="navPlans">Programming Plans</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Language / Bahasa"><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c1.9 1.9 2.8 4.1 2.8 6.5S9.9 12.6 8 14.5M8 1.5C6.1 3.4 5.2 5.6 5.2 8s.9 4.6 2.8 6.5"/></svg><a href="?lang=en" hreflang="en" lang="en" title="English" data-lang="en">EN</a><a href="?lang=id" hreflang="id" lang="id" title="Bahasa Indonesia" data-lang="id">ID</a></nav>
+    </div>
+  </header>
+
+  <section class="hero home-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="prompt">&gt;&gt;&gt;</span> <span data-i18n="eyebrow">kanvas pemecahan masalah</span></p>
+        <h1><span data-i18n="h1a">Rancang dulu.</span> <mark class="hl" data-i18n="h1b">Baru tulis kodenya.</mark></h1>
+        <p class="intent" data-i18n-html="heroIntent"></p>
+        <div class="cta-row">
+          <a class="btn primary" href="#s0" data-i18n="ctaStart">Mulai mengisi kanvas</a>
+          <button class="btn" type="button" data-act="example" data-i18n="ctaExample">Lihat contoh terisi</button>
+        </div>
+        <p class="hero-stats" data-i18n-html="heroStats"></p>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="toolbar canvas-bar">
+    <div class="wrap">
+      <nav class="stage-nav" aria-label="Bagian kanvas" id="stage-nav"></nav>
+      <div class="bar-actions">
+        <span class="save-state" id="save-state" aria-live="polite"></span>
+        <button class="btn small" type="button" data-act="export" data-i18n-title="exportTitle"><span aria-hidden="true">⤓</span> <span data-i18n="export">Simpan file</span></button>
+        <button class="btn small" type="button" data-act="import" data-i18n-title="importTitle"><span aria-hidden="true">⤒</span> <span data-i18n="import">Buka file</span></button>
+        <button class="btn small" type="button" data-act="print" data-i18n-title="printTitle"><span aria-hidden="true">⎙</span> <span data-i18n="print">Cetak / PDF</span></button>
+        <button class="btn small" type="button" data-act="reset" data-i18n-title="resetTitle"><span aria-hidden="true">＋</span> <span data-i18n="reset">Kanvas baru</span></button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" id="canvas">
+    <!-- ===== 0. identity ===== -->
+    <section class="section" id="s0" aria-labelledby="s0-title">
+      <div class="section-head"><span class="kicker">00</span><h2 id="s0-title" data-i18n="s0Title">Identitas dan soal</h2></div>
+      <div class="card">
+        <div class="id-grid">
+          <label class="fld"><span data-i18n="fNama">Nama</span><input data-bind="meta.nama" autocomplete="name"></label>
+          <label class="fld"><span data-i18n="fNim">NIM</span><input data-bind="meta.nim" inputmode="numeric"></label>
+          <label class="fld"><span data-i18n="fKelas">Kelas</span><input data-bind="meta.kelas"></label>
+          <label class="fld"><span data-i18n="fTanggal">Tanggal</span><input type="date" data-bind="meta.tanggal"></label>
+          <label class="fld wide"><span data-i18n="fJudul">Judul soal</span><input data-bind="meta.judul" data-i18n-ph="phJudul"></label>
+          <label class="fld wide"><span data-i18n="fSoal">Teks soal</span><textarea rows="4" data-bind="meta.soal" data-i18n-ph="phSoal"></textarea></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 1. understand ===== -->
+    <section class="section stage-sec" id="s1" aria-labelledby="s1-title">
+      <div class="section-head"><span class="kicker">01</span><h2 id="s1-title" data-i18n="s1Title">Memahami Masalah</h2><span class="sec-status" data-status="1"></span></div>
+      <p class="sec-intro" data-i18n="s1Intro"></p>
+      <details class="tips"><summary data-i18n="tipsLabel">Petunjuk dan contoh</summary><div data-i18n-html="s1Tips"></div></details>
+      <div class="card">
+        <label class="check-line"><input type="checkbox" data-bind="understand.readTwice"> <span data-i18n="readTwice">Saya sudah membaca soal minimal dua kali.</span></label>
+        <div class="qa" id="qa-understand"></div>
+      </div>
+    </section>
+
+    <!-- ===== 2. input, process, output ===== -->
+    <section class="section stage-sec" id="s2" aria-labelledby="s2-title">
+      <div class="section-head"><span class="kicker">02</span><h2 id="s2-title" data-i18n="s2Title">Menentukan Input, Output, dan Data</h2><span class="sec-status" data-status="2"></span></div>
+      <p class="sec-intro" data-i18n="s2Intro"></p>
+      <details class="tips"><summary data-i18n="tipsLabel">Petunjuk dan contoh</summary><div data-i18n-html="s2Tips"></div></details>
+      <div class="ipo">
+        <div class="card ipo-col">
+          <div class="ipo-head"><b>INPUT</b><span data-i18n="ipoInHint">Tuliskan variabel input</span></div>
+          <div class="varlist" data-list="inputs"></div>
+          <button class="btn small add" type="button" data-add="inputs" data-i18n="addVar">+ Variabel</button>
+        </div>
+
+        <div class="card ipo-col ipo-proc">
+          <div class="ipo-head"><b data-i18n="ipoProc">PROSES</b><span data-i18n="ipoProcHint"></span></div>
+
+          <h3 class="small sub" data-i18n="tempVars">Variabel bantu (nilai sementara)</h3>
+          <div class="varlist" data-list="temps"></div>
+          <button class="btn small add" type="button" data-add="temps" data-i18n="addVar">+ Variabel</button>
+
+          <h3 class="small sub"><u>PSEUDOCODE</u></h3>
+          <div class="editor light" data-editor="pseudo" data-lang="pseudo"></div>
+          <p class="hint" data-i18n-html="pseudoHint"></p>
+
+          <h3 class="small sub"><u>FLOWCHART</u></h3>
+          <div class="flow-tools">
+            <button class="btn small" type="button" data-act="flow-from-pseudo" data-i18n="flowFromPseudo">Buat dari pseudocode</button>
+            <button class="btn small" type="button" data-act="flow-svg" data-i18n="flowSvg">Unduh SVG</button>
+            <span class="legend" data-i18n-html="flowLegend"></span>
+          </div>
+          <ol class="flow-rows" id="flow-rows"></ol>
+          <button class="btn small add" type="button" data-act="flow-add" data-i18n="flowAdd">+ Langkah</button>
+          <div class="flow-view" id="flow-view"></div>
+        </div>
+
+        <div class="card ipo-col">
+          <div class="ipo-head"><b>OUTPUT</b><span data-i18n="ipoOutHint">Tuliskan nilai output</span></div>
+          <div class="varlist" data-list="outputs"></div>
+          <button class="btn small add" type="button" data-add="outputs" data-i18n="addVar">+ Variabel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. code by hand ===== -->
+    <section class="section stage-sec" id="s3" aria-labelledby="s3-title">
+      <div class="section-head"><span class="kicker">03</span><h2 id="s3-title" data-i18n="s3Title">Menulis Kode secara Manual</h2><span class="sec-status" data-status="3"></span></div>
+      <p class="sec-intro" data-i18n="s3Intro"></p>
+      <div class="order-note" id="order-note-3" hidden></div>
+      <details class="tips"><summary data-i18n="tipsLabel">Petunjuk dan contoh</summary><div data-i18n-html="s3Tips"></div></details>
+      <div class="code-grid">
+        <div class="code-col">
+          <div class="editor dark" data-editor="code" data-lang="python"></div>
+        </div>
+        <aside class="card side-pseudo">
+          <h3 class="small" data-i18n="yourPseudo">Pseudocode kamu (bagian 2)</h3>
+          <pre class="mirror" id="pseudo-mirror"></pre>
+          <h3 class="small" data-i18n="consistency">Cek konsistensi</h3>
+          <div id="consistency"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 4. trace ===== -->
+    <section class="section stage-sec" id="s4" aria-labelledby="s4-title">
+      <div class="section-head"><span class="kicker">04</span><h2 id="s4-title" data-i18n-html="s4Title">Menelusuri Algoritma (<i>Tracing</i>)</h2><span class="sec-status" data-status="4"></span></div>
+      <p class="sec-intro" data-i18n="s4Intro"></p>
+      <details class="tips"><summary data-i18n="tipsLabel">Petunjuk dan contoh</summary><div data-i18n-html="s4Tips"></div></details>
+      <div class="card">
+        <div class="trace-tools">
+          <button class="btn small" type="button" data-act="trace-fill-vars" data-i18n="traceFillVars">Ambil nama variabel dari bagian 2</button>
+          <button class="btn small" type="button" data-act="trace-add-col" data-i18n="traceAddCol">+ Kolom variabel</button>
+          <button class="btn small" type="button" data-act="trace-add-row" data-i18n="traceAddRow">+ Baris</button>
+        </div>
+        <div class="table-scroll"><table class="trace-table" id="trace-table"></table></div>
+        <div class="trace-result">
+          <label class="fld"><span data-i18n="tCase">Kasus uji yang digunakan</span><input data-bind="trace.testCase" class="mono" data-i18n-ph="phCase"></label>
+          <label class="fld"><span data-i18n="tExpected">Output yang diharapkan</span><input data-bind="trace.expected" class="mono"></label>
+          <label class="fld"><span data-i18n="tActual">Output hasil penelusuran</span><input data-bind="trace.actual" class="mono"></label>
+          <fieldset class="fld match">
+            <legend data-i18n="tMatch">Sesuai?</legend>
+            <label><input type="radio" name="match" value="yes" data-bind="trace.match"> <span data-i18n="yes">Ya</span></label>
+            <label><input type="radio" name="match" value="no" data-bind="trace.match"> <span data-i18n="no">Tidak</span></label>
+          </fieldset>
+        </div>
+        <div class="msg" id="match-msg" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===== 5. reflect ===== -->
+    <section class="section stage-sec" id="s5" aria-labelledby="s5-title">
+      <div class="section-head"><span class="kicker">05</span><h2 id="s5-title" data-i18n="s5Title">Implementasi, Pengujian, dan Refleksi</h2><span class="sec-status" data-status="5"></span></div>
+      <p class="sec-intro" data-i18n="s5Intro"></p>
+      <details class="tips"><summary data-i18n="tipsLabel">Petunjuk dan contoh</summary><div data-i18n-html="s5Tips"></div></details>
+      <div class="card">
+        <div class="qa" id="qa-reflect"></div>
+      </div>
+    </section>
+
+    <!-- ===== why ===== -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="section-head"><span class="kicker">&gt;&gt;&gt;</span><h2 id="why-title" data-i18n="whyTitle">Kenapa memakai kanvas?</h2></div>
+      <div class="why-grid" id="why-grid"></div>
+    </section>
+  </main>
+
+  <div id="print-view" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="Site information"><a href="https://muhammadazani.github.io/programming-plans/">Programming Plans</a> · <a href="LICENSE-CONTENT.md" data-i18n="licence">Lisensi</a></nav>
+      <span data-i18n-html="footer"></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/example.js"></script>
+  <script src="assets/js/canvas.js"></script>
+</body>
+</html>
